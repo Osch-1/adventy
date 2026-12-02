@@ -63,10 +63,10 @@ Your application should now be accessible via HTTP on port 80 (and HTTPS on port
 
 ## Production Server
 
-**Production Domain:** http://adventy.ru/  
-**Production IP:** http://81.17.154.37/
+**Production URL:** https://adventy.ru/  
+**Production IP:** `72.56.12.63`
 
-The application is deployed and accessible at both the domain and IP address. Use the domain URL for production access.
+The live server was set up by hand and differs from the scripted deployment described in this guide. See [PRODUCTION_STATE.md](PRODUCTION_STATE.md) for what actually runs there.
 
 For testing instructions, see: [TESTING_GUIDE_RU.md](../docs/TESTING_GUIDE_RU.md)
 

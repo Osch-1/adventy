@@ -4,9 +4,9 @@ This folder contains documentation for the Adventy application.
 
 ## Production Server
 
-**Production URL:** http://81.17.154.37/
+**Production URL:** https://adventy.ru/
 
-The application is deployed and accessible at the above address.
+The actual server setup is described in [deployment/PRODUCTION_STATE.md](../deployment/PRODUCTION_STATE.md).
 
 ## Available Documentation
 

@@ -56,7 +56,7 @@ TTL: 3600 (or your preference)
 ```
 Type: A
 Name: @
-Value: 81.17.154.37
+Value: 72.56.12.63
 TTL: 3600
 ```
 
