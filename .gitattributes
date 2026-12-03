@@ -1,0 +1,2 @@
+# Preserve CRLF in the multiline hint text returned by the API.
+src/Domain/DecemberHints.cs text eol=crlf

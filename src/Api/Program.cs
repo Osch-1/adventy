@@ -1,3 +1,6 @@
+using System.Globalization;
+using Microsoft.AspNetCore.Routing;
+
 var builder = WebApplication.CreateBuilder( args );
 
 builder.Services.AddControllers();
@@ -19,7 +22,29 @@ app.MapControllers();
 // Serve static files from wwwroot (React build output)
 app.UseStaticFiles();
 
-// SPA fallback - serve index.html for non-API routes
-app.MapFallbackToFile( "index.html" );
+var indexFile = app.Environment.WebRootFileProvider.GetFileInfo( "index.html" );
+if ( indexFile.Exists )
+{
+    using var reader = new StreamReader( indexFile.CreateReadStream() );
+    string index = await reader.ReadToEndAsync();
+    var timeProvider = app.Services.GetRequiredService<TimeProvider>();
+    string[] pageMethods = [HttpMethods.Get, HttpMethods.Head];
+
+    Task ServeCalendar( HttpContext context )
+    {
+        string utc = timeProvider.GetUtcNow().ToUnixTimeMilliseconds().ToString( CultureInfo.InvariantCulture );
+        context.Response.Headers.CacheControl = "no-store";
+        context.Response.ContentType = "text/html; charset=utf-8";
+        return context.Response.WriteAsync(
+            index.Replace( "__ADVENTY_SERVER_TIME__", utc, StringComparison.Ordinal ), context.RequestAborted );
+    }
+
+    app.MapMethods( "/index.html", pageMethods, ServeCalendar );
+    app.MapFallback( ServeCalendar ).WithMetadata( new HttpMethodMetadata( pageMethods ) );
+}
+else
+{
+    app.MapFallbackToFile( "index.html" );
+}
 
 app.Run();

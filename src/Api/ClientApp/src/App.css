@@ -30,13 +30,16 @@
   clip-path:polygon(35% 0, 65% 0, 79% 11%, 79% 17%, 100% 28%, 90% 38%, 78% 40%, 78% 50%, 22% 50%, 22% 40%, 10% 38%, 0 28%, 21% 17%, 21% 11%);
 }
 @media(max-width:700px) { .calendar-foreground-post { display:none; } }
-.calendar-window-slot .advent-window-facade { width:100%; height:100%; aspect-ratio:auto; perspective:500px; }
+.calendar-window-slot .advent-window-facade { --facade-number-center:55%; width:100%; height:100%; aspect-ratio:auto; perspective:500px; }
 .advent-window-facade .advent-window-room, .advent-window-facade .advent-window-shutters { inset:0; width:100%; height:100%; }
 .advent-window-facade .advent-window-room { border-radius:45% 45% 0 0 / 10% 10% 0 0; }
 .advent-window-facade .advent-window-leaf.left { border-top-left-radius:90% 10%; }
 .advent-window-facade .advent-window-leaf.right { border-top-right-radius:90% 10%; }
-.advent-window-facade .advent-window-number { font-size:clamp(14px,2.1cqw,39px); top:28%; text-shadow:0 1px 3px #001c26; }
-.advent-window-facade .advent-window-glass-number { font-size:clamp(13px,1.75cqw,32px); top:12%; text-shadow:0 1px 4px #10232b,0 0 8px #10232b; }
+.advent-window-facade :is(.advent-window-number, .advent-window-glass-number) {
+  top:var(--facade-number-center); transform:translateY(-50%); line-height:1;
+}
+.advent-window-facade .advent-window-number { font-size:clamp(14px,2.1cqw,39px); text-shadow:0 1px 3px #001c26; }
+.advent-window-facade .advent-window-glass-number { font-size:clamp(13px,1.75cqw,32px); text-shadow:0 1px 4px #10232b,0 0 8px #10232b; }
 .advent-window-facade .advent-window-sash { filter:drop-shadow(1px 1px 1px #081d24aa); }
 .calendar-clock-status { text-align:center; padding:12px; font-size:14px; }
 .calendar-clock-status button { padding:8px; font:inherit; color:inherit; border:0; background:none; text-decoration:underline; cursor:pointer; }
@@ -99,6 +102,7 @@
   }
   .calendar-window-slot { position:relative; inset:auto!important; width:auto!important; height:auto!important; aspect-ratio:1122/1402; }
   .calendar-window-slot:only-child { grid-column:2; }
+  .calendar-window-slot .advent-window-facade { --facade-number-center:47%; }
   .calendar-window-slot .advent-window-facade::after {
     content:'';
     position:absolute;
